@@ -1,0 +1,35 @@
+---
+import Page from '../layouts/Page.astro'
+import { roles, skills } from '../data/career'
+---
+
+<Page title="Career" description="Konstantinos Voulgaris’s résumé, covering backend engineering, cloud computing and research at the University of Piraeus.">
+  <p class="mt-4 hidden text-xl font-semibold print:block">Konstantinos Voulgaris</p>
+  <p class="my-7 text-lg print:my-2 print:text-sm">
+    I’m a software engineer at Desquared. I work on backend systems and infrastructure, mostly with Node.js, Go and Python. Before that, I researched cloud computing at the University of Piraeus.
+  </p>
+  <h2 class="text-xl font-semibold">Experience</h2>
+  <ol class="mt-3 divide-y border-y print:text-sm">
+    {roles.map(({ title, organization, dates, summary, highlights }) => (
+      <li class="break-inside-avoid py-5 print:py-2">
+        <h3 class="font-semibold">{title} · {organization}</h3>
+        <p class="text-sm">{dates}</p>
+        <p class="mt-2 print:mt-0">{summary}</p>
+        {highlights && (
+          <ul class="mt-3 list-disc space-y-2 pl-5 print:mt-1 print:space-y-0">
+            {highlights.map(highlight => <li>{highlight}</li>)}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ol>
+  <section class="mt-7 break-inside-avoid print:mt-2 print:text-sm">
+    <h2 class="text-xl font-semibold">Education</h2>
+    <p>BSc in Digital Systems · University of Piraeus · October 2017 – June 2025</p>
+    <p>I majored in Software &amp; Data Systems with a secondary major in Data Management. My thesis explored automated data processing pipelines.</p>
+  </section>
+  <section class="mt-7 break-inside-avoid print:mt-2 print:text-sm">
+    <h2 class="text-xl font-semibold">Technical skills</h2>
+    <p>{skills.join(', ')}</p>
+  </section>
+</Page>

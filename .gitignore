@@ -1,2 +1,7 @@
 # Jetbrains
 .idea/
+
+node_modules/
+.astro/
+dist/
+.lighthouseci/

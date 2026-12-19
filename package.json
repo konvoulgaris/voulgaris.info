@@ -1,0 +1,22 @@
+{
+  "name": "voulgaris.info",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview",
+    "audit:lighthouse": "lhci autorun",
+    "ci": "bun run check && bun run build"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@lhci/cli": "^0.18.0",
+    "@tailwindcss/vite": "4",
+    "astro": "^7.5.2",
+    "bootstrap-icons": "^1.13.2",
+    "tailwindcss": "4",
+    "typescript": "5"
+  }
+}

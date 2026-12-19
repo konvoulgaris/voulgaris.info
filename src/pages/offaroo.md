@@ -1,0 +1,16 @@
+---
+layout: ../layouts/Project.astro
+title: Offaroo
+description: A free planner for finding long weekends and making the most of annual leave.
+projectUrl: https://offaroo.com/
+---
+
+If Thursday is a public holiday, taking Friday off can turn one day of leave into four days away from work. I built Offaroo to make those opportunities easy to spot.
+
+## Planning a break
+
+Choose from 31 European countries to see public holidays and long weekends. You can plan your leave around the dates that work for you, whether you’re booking a trip or just fancy a few days at home.
+
+Offaroo is free and available in English and Greek.
+
+![Offaroo showing Greece’s 2026 public holidays alongside a calendar highlighting holidays and weekends.](../assets/offaroo.png)
