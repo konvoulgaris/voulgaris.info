@@ -2,7 +2,7 @@ interface Role {
   title: string
   organization: string
   dates: string
-  summary: string
+  summary?: string
   highlights?: string[]
 }
 
@@ -11,51 +11,41 @@ export const roles: Role[] = [
     title: 'Software Engineer',
     organization: 'Desquared',
     dates: 'September 2024 – Present',
-    summary: 'I build backend services for Wave CXM, a customer experience platform serving over 2.5 million customers.',
     highlights: [
-      'Led technical delivery for a European telecom provider, from architecture and infrastructure through ongoing support.',
-      'Moved services into a monorepo and introduced RabbitMQ to reduce the number of direct HTTP calls between services.',
-      'Led infrastructure deployments using Terraform during the move to AWS.',
-      'Increased throughput by 600% on an endpoint handling around 2,000 requests per minute by removing a nested scan.',
-      'Cut memory usage by 30% by changing how services manage database connections.'
+      'Build and maintain scalable backend services for Wave CXM, a customer experience management platform serving 2.5M+ customers.',
+      'Led the full technical delivery for a major EU telecommunications provider, covering architecture, specifications, infrastructure, feature development, and ongoing support.',
+      'Led the migration to a monorepo and event-driven architecture with RabbitMQ, reducing HTTP service-to-service bottlenecks.',
+      'Led infrastructure-as-code deployments as part of the company’s transition to AWS.',
+      'Drove database and service-level performance optimizations across query indexing, schema design, messaging-based decoupling, and connection pooling. Delivered a 600% throughput improvement on a ~2,000 RPM endpoint by eliminating a quadratic nested scan, and reduced memory usage by 30% through improved database connection management.',
+      'Onboarded 2 engineers and actively participated in the technical interview process.',
+      'Carry on-call duties as part of regular engineering responsibilities.'
     ]
   },
   {
-    title: 'Software Engineer',
-    organization: 'Hellenic Navy',
-    dates: 'October 2023 – September 2024',
-    summary: 'At the Directorate of Cyber Defense, I built pipelines for processing multimedia data and interfaces that let people search it without writing code. I also worked night shifts as a Level 1 security operations analyst.'
-  },
-  {
-    title: 'Seaman',
+    title: 'Mandatory military service',
     organization: 'Hellenic Navy',
     dates: 'September 2023 – September 2024',
-    summary: 'I specialized in computers and networks during my military service.'
+    summary: '12-month mandatory tenure as a Greek male citizen specializing in Electronic Computers and Networks',
+    highlights: [
+      'Built data processing and retrieval pipelines for confidential multimedia data, and developed frontend interfaces to give less technical users access to the toolchain.',
+      'Served as a Level 1 SOC Analyst on night shifts.'
+    ]
   },
   {
     title: 'Associate Researcher',
     organization: 'University of Piraeus Research Center',
     dates: 'May 2023 – September 2024',
-    summary: 'I worked on the European XR5.0 project as part of my research in information systems, data processing and cloud computing.'
+    summary: 'Continued research in Information Systems, Data Processing, and Cloud Computing, participating in the European Research Project XR5.0'
   },
   {
     title: 'Assistant Researcher',
     organization: 'University of Piraeus Research Center',
     dates: 'November 2020 – May 2023',
-    summary: 'I developed APIs and event-driven data pipelines for Diastema and helped deploy a private cloud with OpenStack and Kubernetes. I published research on cloud computing and presented it at international conferences.'
-  },
-  {
-    title: 'Web Developer',
-    organization: 'Freelance',
-    dates: 'March 2019 – September 2023',
-    summary: 'I built and maintained websites for accounting and tourism businesses, including payment integrations and accessibility improvements.'
-  },
-  {
-    title: 'Office Employee',
-    organization: 'BDO Greece',
-    dates: 'March 2019 – September 2020',
-    summary: 'I built Excel tools to help the administration team manage employee time records.'
+    highlights: [
+      'Contributed to the National Research Project Diastema.',
+      'Developed API and event-driven services and data pipelines for Data-as-a-Service scenarios.',
+      'Helped deploy and maintain a private OpenStack cloud and Kubernetes cluster on Ubuntu servers.',
+      'Published research in cloud computing and presented findings at global conferences.'
+    ]
   }
 ]
-
-export const skills = ['Go', 'Python', 'JavaScript', 'Node.js', 'Rust', 'PostgreSQL', 'MongoDB', 'Redis', 'RabbitMQ', 'Docker', 'Linux', 'Kubernetes', 'AWS', 'Terraform']

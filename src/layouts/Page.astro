@@ -4,11 +4,13 @@ import '../styles/global.css'
 interface Props {
   title: string
   description: string
+  project?: boolean
 }
 
-const { title, description } = Astro.props
+const { title, description, project } = Astro.props
 const name = 'Konstantinos Voulgaris'
 const home = title === name
+const SiteTitle = home ? 'h1' : 'p'
 ---
 
 <!doctype html>
@@ -19,16 +21,12 @@ const home = title === name
     {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content="script-src 'none'" />}
     <title>{home ? name : `${title} — ${name}`}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/favicon.svg" />
   </head>
-  <body class="grid min-h-svh place-items-center bg-white px-6 py-16 text-black dark:bg-black dark:text-white print:block print:bg-white print:p-0 print:text-black">
-    <main class="w-full max-w-xl leading-relaxed print:max-w-none">
-      {!home && (
-        <a href="/" class="mb-10 inline-block py-2 underline-offset-4 hover:underline print:hidden">
-          <span aria-hidden="true">← </span>{name}
-        </a>
-      )}
-      <h1 class="text-5xl leading-none font-semibold tracking-tighter wrap-anywhere sm:text-7xl print:text-3xl">{title}</h1>
+  <body>
+    <main>
+      <SiteTitle class="site-title"><a href={home ? '#' : '/'}>{name}</a></SiteTitle>
+      {project && <a href="/projects/">Projects</a>}
+      {!home && <h1>{title}</h1>}
       <slot />
     </main>
   </body>

@@ -1,18 +1,28 @@
 ---
+import { Image } from 'astro:assets'
 import Page from './Page.astro'
 
 interface Props {
-  frontmatter: { title: string; description: string; projectUrl: string; language?: string }
+  frontmatter: {
+    title: string
+    description: string
+    projectUrl: string
+    language?: string
+    screenshot?: { name: string; alt: string }
+  }
 }
 
-const { title, description, projectUrl, language } = Astro.props.frontmatter
+const { title, description, projectUrl, language, screenshot } = Astro.props.frontmatter
 ---
 
-<Page title={title} description={description}>
-  <article class="mt-8 space-y-5 text-lg [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold">
+<Page project title={title} description={description}>
+  <article>
     <slot />
-    <a class="inline-block py-3 underline underline-offset-4" href={projectUrl} target="_blank" rel="noopener">
-      Visit {title}{language && ` (in ${language})`} <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
-    </a>
+    {screenshot && (
+      <p>
+        <Image src={import(`../assets/${screenshot.name}.png`)} alt={screenshot.alt} width={650} format="webp" />
+      </p>
+    )}
+    <a href={projectUrl} target="_blank" rel="noopener">Visit {title}{language && ` (in ${language})`}</a>
   </article>
 </Page>

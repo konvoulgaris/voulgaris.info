@@ -1,56 +1,26 @@
 ---
-import GitHub from 'bootstrap-icons/icons/github.svg'
-import LinkedIn from 'bootstrap-icons/icons/linkedin.svg'
 import Page from '../layouts/Page.astro'
-
-const name = 'Konstantinos Voulgaris'
-const links = [
-  { label: 'LinkedIn', icon: LinkedIn, href: 'https://www.linkedin.com/in/konvoulgaris/' },
-  { label: 'GitHub', icon: GitHub, href: 'https://github.com/konvoulgaris' }
-]
-const projects = [
-  { title: 'Offaroo', summary: 'Free holiday planner', href: '/offaroo/' },
-  { title: 'Comics Dungeon', summary: 'Our passion project about comics, movies and TV', href: '/comics-dungeon/' }
-]
 ---
 
-<Page title={name} description="Software engineer Konstantinos Voulgaris shares his career, research and personal projects.">
-  <p class="my-8 text-lg">
+<Page title="Konstantinos Voulgaris" description="Software engineer Konstantinos Voulgaris shares his career, research and personal projects.">
+  <nav>
+    <a href="https://www.linkedin.com/in/konvoulgaris/" target="_blank" rel="noreferrer">LinkedIn&nbsp;<span aria-hidden="true">↗</span></a>
+    <a href="https://github.com/konvoulgaris" target="_blank" rel="noreferrer">GitHub&nbsp;<span aria-hidden="true">↗</span></a>
+  </nav>
+  <p>
     Hi, I’m Konstantinos. I’m a software engineer. Outside work, I build things for the web and talk comics with Andreas.
   </p>
-  <a href="/career/" class="flex justify-between border-y py-4 text-lg font-medium hover:underline">
-    Career &amp; experience <span aria-hidden="true">→</span>
-  </a>
-  <h2 class="mt-9 mb-2 font-semibold">Personal projects</h2>
-  <ul class="divide-y border-y">
-    {projects.map(({ title, summary, href }) => (
-      <li>
-        <a href={href} class="group flex items-center justify-between gap-4 py-4">
-          <span>
-            <span class="text-lg group-hover:underline">{title}</span>
-            <span class="block text-neutral-700 dark:text-neutral-300">{summary}</span>
-          </span>
-          <span aria-hidden="true">→</span>
-        </a>
-      </li>
-    ))}
-  </ul>
-  <h2 class="mt-9 font-semibold">Elsewhere</h2>
-  <ul class="flex flex-wrap gap-x-8">
-    {links.map(({ label, icon: Icon, href }) => (
-      <li>
-        <a
-          class="flex items-center gap-2 py-3 hover:underline"
-          href={href}
-          target="_blank"
-          rel="noopener"
-        >
-          <Icon class="size-5" aria-hidden="true" />
-          {label}
-          <span class="sr-only">(opens in a new tab)</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </li>
-    ))}
-  </ul>
+  <section>
+    <h2>Career</h2>
+    <p>I currently work at Desquared, where I help shape and build Wave CXM, a customer experience platform serving millions of customers. I’m involved in everything from understanding client needs to designing and delivering software.</p>
+    <a href="/career/">View all experience&nbsp;<span aria-hidden="true">→</span></a>
+  </section>
+  <section>
+    <h2>Projects</h2>
+    <ul>
+      <li><a href="/offaroo/">Offaroo</a> – A free planner for finding long weekends</li>
+      <li><a href="/comics-dungeon/">Comics Dungeon</a> – Our passion project about comics, movies and TV</li>
+    </ul>
+    <a href="/projects/">View all projects&nbsp;<span aria-hidden="true">→</span></a>
+  </section>
 </Page>

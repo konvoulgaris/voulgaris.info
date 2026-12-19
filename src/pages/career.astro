@@ -1,35 +1,122 @@
 ---
 import Page from '../layouts/Page.astro'
-import { roles, skills } from '../data/career'
+import { roles } from '../data/career'
+
+const experience = Map.groupBy(roles, role => role.organization)
 ---
 
-<Page title="Career" description="Konstantinos Voulgaris’s résumé, covering backend engineering, cloud computing and research at the University of Piraeus.">
-  <p class="mt-4 hidden text-xl font-semibold print:block">Konstantinos Voulgaris</p>
-  <p class="my-7 text-lg print:my-2 print:text-sm">
-    I’m a software engineer at Desquared. I work on backend systems and infrastructure, mostly with Node.js, Go and Python. Before that, I researched cloud computing at the University of Piraeus.
+<Page title="Career" description="Konstantinos Voulgaris’s experience in software engineering, system architecture and cloud computing research.">
+  <p>
+    My background spans software engineering, system architecture and academic research in cloud computing and data processing.
   </p>
-  <h2 class="text-xl font-semibold">Experience</h2>
-  <ol class="mt-3 divide-y border-y print:text-sm">
-    {roles.map(({ title, organization, dates, summary, highlights }) => (
-      <li class="break-inside-avoid py-5 print:py-2">
-        <h3 class="font-semibold">{title} · {organization}</h3>
-        <p class="text-sm">{dates}</p>
-        <p class="mt-2 print:mt-0">{summary}</p>
-        {highlights && (
-          <ul class="mt-3 list-disc space-y-2 pl-5 print:mt-1 print:space-y-0">
-            {highlights.map(highlight => <li>{highlight}</li>)}
-          </ul>
-        )}
-      </li>
+  <section>
+    <h2>Experience</h2>
+    {Array.from(experience, ([organization, positions]) => (
+      <article class:list={{ timeline: positions.length > 1 }}>
+        <h3>{organization}</h3>
+        {positions.map(({ title, dates, summary, highlights }) => (
+          <div>
+            <header>
+              <strong>{title}</strong>
+              <span>{dates}</span>
+            </header>
+            {summary && <p>{summary}</p>}
+            {highlights && (
+              <ul>
+                {highlights.map(highlight => <li>{highlight}</li>)}
+              </ul>
+            )}
+          </div>
+        ))}
+      </article>
     ))}
-  </ol>
-  <section class="mt-7 break-inside-avoid print:mt-2 print:text-sm">
-    <h2 class="text-xl font-semibold">Education</h2>
-    <p>BSc in Digital Systems · University of Piraeus · October 2017 – June 2025</p>
-    <p>I majored in Software &amp; Data Systems with a secondary major in Data Management. My thesis explored automated data processing pipelines.</p>
   </section>
-  <section class="mt-7 break-inside-avoid print:mt-2 print:text-sm">
-    <h2 class="text-xl font-semibold">Technical skills</h2>
-    <p>{skills.join(', ')}</p>
+  <section>
+    <h2>Education</h2>
+    <h3>University of Piraeus</h3>
+    <header>
+      <strong>BSc in Digital Systems</strong>
+      <span>October 2017 – June 2025</span>
+    </header>
+    <ul>
+      <li>Major in Software &amp; Data Systems</li>
+      <li>Second major in Data Management</li>
+    </ul>
+    <p>Bachelor’s thesis: <cite>Managed Toolchain for Data Processing</cite></p>
   </section>
 </Page>
+
+<style>
+  section {
+    margin-top: 2.5rem;
+  }
+
+  article + article {
+    margin-top: 2rem;
+  }
+
+  h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1.4rem;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 1rem;
+    font-size: 1rem;
+  }
+
+  header span {
+    color: #60656a;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 32rem) {
+    header {
+      flex-direction: column;
+    }
+  }
+
+  header + p,
+  header + ul {
+    margin-top: 0.65rem;
+  }
+
+  .timeline > div {
+    position: relative;
+    padding-left: 1.5rem;
+    display: flow-root;
+  }
+
+  .timeline > div::before {
+    content: '';
+    position: absolute;
+    top: 0.8rem;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: #195ba0;
+  }
+
+  .timeline > div:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 0.8rem;
+    left: 4px;
+    height: 100%;
+    width: 2px;
+    background: #195ba040;
+  }
+
+  ul {
+    padding-left: 1.25em;
+  }
+
+  li + li {
+    margin-top: 0.5em;
+  }
+</style>
