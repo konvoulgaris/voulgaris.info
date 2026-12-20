@@ -1,7 +1,8 @@
 ---
 layout: ../layouts/Project.astro
 title: Comics Dungeon
-description: Andreas and I share our love of comics on YouTube and Instagram, from the books we collect to the movies and TV shows they inspire.
+subtitle: Comics, Movies & TV
+description: Comics Dungeon is a Greek-language project where Andreas and I talk about comics, movies and TV shows and share our comic book collections.
 projectUrl: https://comicsdungeon.gr/
 language: Greek
 ---

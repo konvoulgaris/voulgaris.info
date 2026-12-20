@@ -1,18 +1,44 @@
 ---
+import GitHub from 'bootstrap-icons/icons/github.svg'
+import LinkedIn from 'bootstrap-icons/icons/linkedin.svg'
+import Note from '../assets/thats-me.svg'
+import ExternalLink from '../components/ExternalLink.astro'
+import { name, portrait, profiles } from '../data/profile'
 import Page from '../layouts/Page.astro'
 ---
 
-<Page title="Konstantinos Voulgaris" description="Software engineer Konstantinos Voulgaris shares his career, research and personal projects.">
-  <nav>
-    <a href="https://www.linkedin.com/in/konvoulgaris/" target="_blank" rel="noreferrer">LinkedIn&nbsp;<span aria-hidden="true">↗</span></a>
-    <a href="https://github.com/konvoulgaris" target="_blank" rel="noreferrer">GitHub&nbsp;<span aria-hidden="true">↗</span></a>
+<Page
+  title={name}
+  subtitle="Software Engineer"
+  description="I’m Konstantinos Voulgaris, a software engineer at Desquared. I work on Wave CXM and build personal projects including Offaroo and Comics Dungeon."
+>
+  <nav slot="socials" aria-label="Social profiles">
+    <ExternalLink href={profiles.linkedIn}><LinkedIn aria-hidden="true" />LinkedIn</ExternalLink>
+    <ExternalLink href={profiles.github}><GitHub aria-hidden="true" />GitHub</ExternalLink>
   </nav>
-  <p>
-    Hi, I’m Konstantinos. I’m a software engineer. Outside work, I build things for the web and talk comics with Andreas.
-  </p>
+  <div class="intro">
+    <div class="portrait">
+      <img
+        src={portrait.src}
+        srcset={portrait.srcSet.attribute}
+        sizes="144px"
+        width="144"
+        height="144"
+        alt="Konstantinos Voulgaris giving a talk"
+        fetchpriority="high"
+      />
+      <Note role="img" aria-label="that’s me" />
+    </div>
+    <p>
+      Hi, I’m Konstantinos. I’m a software engineer who likes turning ideas into working software, from small personal projects to large-scale systems.
+    </p>
+  </div>
   <section>
     <h2>Career</h2>
-    <p>I currently work at Desquared, where I help shape and build Wave CXM, a customer experience platform serving millions of customers. I’m involved in everything from understanding client needs to designing and delivering software.</p>
+    <p>
+      I currently work at Desquared on Wave CXM, a customer experience platform serving millions.
+      I work with clients to shape what we build and guide the technical decisions behind it.
+    </p>
     <a href="/career/">View all experience&nbsp;<span aria-hidden="true">→</span></a>
   </section>
   <section>
@@ -21,6 +47,68 @@ import Page from '../layouts/Page.astro'
       <li><a href="/offaroo/">Offaroo</a> – A free planner for finding long weekends</li>
       <li><a href="/comics-dungeon/">Comics Dungeon</a> – Our passion project about comics, movies and TV</li>
     </ul>
-    <a href="/projects/">View all projects&nbsp;<span aria-hidden="true">→</span></a>
   </section>
 </Page>
+
+<style>
+  .intro {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+
+  .intro p {
+    margin: 0;
+  }
+
+  .portrait {
+    position: relative;
+    flex: none;
+  }
+
+  .portrait img {
+    display: block;
+    border-radius: 50%;
+  }
+
+  .portrait svg {
+    position: absolute;
+    color: #195ba0;
+    pointer-events: none;
+  }
+
+  @media (width > 36rem) {
+    .portrait svg {
+      top: -14px;
+      left: 111px;
+      width: 132px;
+      overflow: visible;
+    }
+
+    .portrait :global(.mobile-note) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .intro {
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .portrait {
+      margin-bottom: 1.5rem;
+    }
+
+    .portrait svg {
+      bottom: -1.5rem;
+      left: 0.75rem;
+      width: 9.5rem;
+    }
+
+    .portrait :global(.desktop-note) {
+      display: none;
+    }
+  }
+</style>

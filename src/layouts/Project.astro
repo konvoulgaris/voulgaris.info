@@ -1,10 +1,12 @@
 ---
 import { Image } from 'astro:assets'
+import ExternalLink from '../components/ExternalLink.astro'
 import Page from './Page.astro'
 
 interface Props {
   frontmatter: {
     title: string
+    subtitle: string
     description: string
     projectUrl: string
     language?: string
@@ -12,17 +14,25 @@ interface Props {
   }
 }
 
-const { title, description, projectUrl, language, screenshot } = Astro.props.frontmatter
+const { title, subtitle, description, projectUrl, language, screenshot } = Astro.props.frontmatter
 ---
 
-<Page project title={title} description={description}>
+<Page title={title} subtitle={subtitle} description={description} projectUrl={projectUrl}>
   <article>
     <slot />
     {screenshot && (
       <p>
-        <Image src={import(`../assets/${screenshot.name}.png`)} alt={screenshot.alt} width={650} format="webp" />
+        <Image
+          src={import(`../assets/${screenshot.name}.png`)}
+          alt={screenshot.alt}
+          width={650}
+          widths={[320, 400, 480, 560, 650, 768, 960, 1152]}
+          sizes="(min-width: 670px) 650px, calc(100vw - 20px)"
+          format="webp"
+          priority
+        />
       </p>
     )}
-    <a href={projectUrl} target="_blank" rel="noopener">Visit {title}{language && ` (in ${language})`}</a>
+    <ExternalLink href={projectUrl}>Visit {title}{language && ` (in ${language})`}</ExternalLink>
   </article>
 </Page>

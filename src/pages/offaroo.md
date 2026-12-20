@@ -1,7 +1,8 @@
 ---
 layout: ../layouts/Project.astro
 title: Offaroo
-description: A free planner for finding long weekends and making the most of annual leave.
+subtitle: Long Weekend Planner
+description: I built Offaroo to help you find long weekends in 31 European countries. Plan your annual leave around public holidays for free, in English or Greek.
 projectUrl: https://offaroo.com/
 screenshot:
   name: offaroo

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 80" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="handwriting" transform="translate(0 3) rotate(-7 54 60)">
+      <path d="M12 43Q3 64 7 66Q9 68 15 62M3 53L17 51"/>
+      <path d="M24 42Q17 62 16 66C20 59 30 48 27 59S29 65 32 63"/>
+      <path d="M43 56C42 49 30 59 33 65Q35 69 44 54C40 66 43 68 48 62"/>
+      <path d="M56 45Q45 73 57 62M48 53L60 51M65 43Q65 46 62 49"/>
+      <path d="M74 54C73 50 61 56 66 59S73 63 67 65Q63 67 61 65"/>
+      <path d="M84 55L81 66C86 57 94 49 89 65C98 48 100 53 98 60S100 65 103 62"/>
+      <path d="M104 61C116 57 112 50 107 55S100 72 115 62"/>
+      <path d="M80 73Q97 69 112 71" stroke-width="1.6"/>
+    </g>
+    <g id="loop-arrow">
+      <use href="#handwriting"/>
+      <path d="M123 55C144 49 145 33 136 34C126 34 136 48 144 37C154 24 134 10 112 9M123 3L111 9Q116 13 121 20"/>
+    </g>
+    <g id="short-arrow">
+      <use href="#handwriting" x="32" y="-41"/>
+      <path d="M27 25C24 3 -8 3 -15 31M-20 19Q-19 25 -15 31L-4 23"/>
+    </g>
+  </defs>
+  <g class="mobile-note">
+    <use href="#loop-arrow" stroke="#faf9f6" stroke-width="6"/>
+    <use href="#loop-arrow"/>
+  </g>
+  <g class="desktop-note">
+    <use href="#short-arrow" stroke="#faf9f6" stroke-width="6"/>
+    <use href="#short-arrow"/>
+  </g>
+</svg>

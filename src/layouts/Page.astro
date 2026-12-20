@@ -1,16 +1,52 @@
 ---
+import { roles } from '../data/career'
+import { name, portrait, profiles } from '../data/profile'
 import '../styles/global.css'
 
 interface Props {
   title: string
+  subtitle: string
   description: string
-  project?: boolean
+  projectUrl?: string
 }
 
-const { title, description, project } = Astro.props
-const name = 'Konstantinos Voulgaris'
-const home = title === name
+const { title, subtitle, description, projectUrl } = Astro.props
+const site = new URL('/', Astro.site)
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), site)
+const home = canonical.pathname === '/'
 const SiteTitle = home ? 'h1' : 'p'
+const pageTitle = home ? name : `${title} — ${name}`
+const imageAlt = home
+  ? `${name}, ${subtitle}, holding a microphone. ${site.hostname}`
+  : `${pageTitle}, ${subtitle}`
+const [currentRole] = roles
+const person = {
+  '@type': 'Person',
+  '@id': `${site}#person`,
+  name,
+  url: site,
+  image: new URL(portrait.src, site),
+  jobTitle: currentRole.title,
+  worksFor: { '@type': 'Organization', name: currentRole.organization },
+  sameAs: Object.values(profiles)
+}
+const website = { '@type': 'WebSite', '@id': `${site}#website`, url: site, name }
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    website,
+    {
+      '@type': home ? 'ProfilePage' : projectUrl ? 'WebPage' : 'AboutPage',
+      name: pageTitle,
+      url: canonical,
+      description,
+      inLanguage: 'en',
+      isPartOf: { '@id': website['@id'] },
+      author: projectUrl ? person : { '@id': person['@id'] },
+      mainEntity: projectUrl ? { '@type': 'CreativeWork', name: title, url: projectUrl } : person
+    }
+  ]
+}
 ---
 
 <!doctype html>
@@ -19,13 +55,34 @@ const SiteTitle = home ? 'h1' : 'p'
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content="script-src 'none'" />}
-    <title>{home ? name : `${title} — ${name}`}</title>
+    <title>{pageTitle}</title>
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+    <link rel="icon" type="image/webp" sizes="48x48" href="/favicon.webp" />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="author" content={name} />
     <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('share.png', canonical)} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={new URL('share.webp', canonical)} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   </head>
   <body>
-    <main>
+    <header>
       <SiteTitle class="site-title"><a href={home ? '#' : '/'}>{name}</a></SiteTitle>
-      {project && <a href="/projects/">Projects</a>}
+      <slot name="socials" />
+    </header>
+    <main>
       {!home && <h1>{title}</h1>}
       <slot />
     </main>

@@ -9,7 +9,7 @@ interface Role {
 export const roles: Role[] = [
   {
     title: 'Software Engineer',
-    organization: 'Desquared',
+    organization: 'Desquared S.A.',
     dates: 'September 2024 – Present',
     highlights: [
       'Build and maintain scalable backend services for Wave CXM, a customer experience management platform serving 2.5M+ customers.',
@@ -22,7 +22,7 @@ export const roles: Role[] = [
     ]
   },
   {
-    title: 'Mandatory military service',
+    title: 'Software Engineer',
     organization: 'Hellenic Navy',
     dates: 'September 2023 – September 2024',
     summary: '12-month mandatory tenure as a Greek male citizen specializing in Electronic Computers and Networks',

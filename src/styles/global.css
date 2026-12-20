@@ -24,13 +24,27 @@ h1, .site-title {
   font-weight: bold;
 }
 
+body > header {
+  border-bottom: 1px solid #d5d7d9;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 1.25em;
+  margin-bottom: 1em;
+}
+
+nav svg {
+  width: 1em;
+  height: 1em;
+  margin-right: 0.4em;
+  vertical-align: -0.15em;
+}
+
 a {
   color: #195ba0;
   text-underline-offset: 0.15em;
-}
-
-a + a {
-  margin-left: 1em;
 }
 
 a:hover {

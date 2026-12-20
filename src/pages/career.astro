@@ -5,7 +5,11 @@ import { roles } from '../data/career'
 const experience = Map.groupBy(roles, role => role.organization)
 ---
 
-<Page title="Career" description="Konstantinos Voulgaris’s experience in software engineering, system architecture and cloud computing research.">
+<Page
+  title="Career"
+  subtitle="Experience & Education"
+  description="Konstantinos Voulgaris’s experience in software engineering and systems architecture at Desquared and cloud computing research at the University of Piraeus."
+>
   <p>
     My background spans software engineering, system architecture and academic research in cloud computing and data processing.
   </p>
@@ -36,7 +40,7 @@ const experience = Map.groupBy(roles, role => role.organization)
     <h3>University of Piraeus</h3>
     <header>
       <strong>BSc in Digital Systems</strong>
-      <span>October 2017 – June 2025</span>
+      <time datetime="2025-06">June 2025</time>
     </header>
     <ul>
       <li>Major in Software &amp; Data Systems</li>
@@ -68,7 +72,8 @@ const experience = Map.groupBy(roles, role => role.organization)
     font-size: 1rem;
   }
 
-  header span {
+  header span,
+  header time {
     color: #60656a;
     font-variant-numeric: tabular-nums;
   }
